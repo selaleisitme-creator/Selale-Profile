@@ -53,7 +53,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Sayfa arka plan fotoğrafı: images/background.jpg
+/* Sayfa arka plan fotoğrafı: kapak ile aynı görsel (images/banner.jpg)
    (kaydırırken sabit kalır; telefonlarda da çalışır) */
 body::before {
   content: "";
@@ -61,8 +61,8 @@ body::before {
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(rgba(8, 24, 18, .25), rgba(8, 24, 18, .55)),
-    #1d3326 url("../images/background.jpg") center / cover no-repeat;
+    linear-gradient(rgba(10, 28, 38, .30), rgba(10, 28, 38, .60)),
+    #1d3a45 url("../images/banner.jpg") center / cover no-repeat;
 }
 
 img {
@@ -536,4 +536,9 @@ footer {
   .layout {
     grid-template-columns: 380px minmax(0, 1fr);
   }
+}
+
+/* İletişim satırları arasında küçük boşluk */
+.contact p + p {
+  margin-top: 2px;
 }
