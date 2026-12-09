@@ -53,6 +53,18 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Sayfa arka plan fotoğrafı: images/background.jpg
+   (kaydırırken sabit kalır; telefonlarda da çalışır) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(rgba(8, 24, 18, .25), rgba(8, 24, 18, .55)),
+    #1d3326 url("../images/background.jpg") center / cover no-repeat;
+}
+
 img {
   display: block;
   max-width: 100%;
