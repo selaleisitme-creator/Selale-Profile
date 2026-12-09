@@ -1,6 +1,9 @@
 /* ==========================================================
    Şelale Alağaş – profil sayfası
-   Bu sayfa şu an JavaScript gerektirmiyor.
-   İleride ekleyeceğiniz kodlar (örneğin dil değiştirme düğmesi)
-   buraya yazılabilir.
+   Alt bilgideki yılı otomatik günceller.
    ========================================================== */
+
+var year = document.getElementById("year");
+if (year) {
+  year.textContent = new Date().getFullYear();
+}

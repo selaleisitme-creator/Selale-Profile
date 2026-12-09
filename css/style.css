@@ -1,196 +1,356 @@
 /* ==========================================================
    Şelale Alağaş – kişisel profil sayfası
-   İçindekiler: 1. Renkler  2. Genel  3. Üst kısım
-                4. Bölümler  5. Kariyer  6. Diğer
+   İçindekiler: 1. Renkler  2. Genel  3. Sayfa düzeni
+                4. Profil (sol sütun)  5. Bölümler
+                6. Deneyim ve eğitim  7. Diğer  8. Geniş ekran
    ========================================================== */
 
 
 /* ---------- 1. RENKLER (buradan değiştirin) ---------- */
 :root {
   --bg:     #EAF0F2;  /* sayfa arka planı */
-  --card:   #F8FAFB;  /* kart rengi */
+  --card:   #FFFFFF;  /* kart rengi */
   --ink:    #1F3A40;  /* ana yazı rengi */
   --muted:  #5E7479;  /* ikincil yazı rengi */
   --accent: #4F7396;  /* vurgu rengi */
-  --soft:   #DCE7EC;  /* açık dolgu rengi */
-  --line:   #D3DFE4;  /* çizgiler */
-
-  box-sizing: border-box;
-  padding-top: env(safe-area-inset-top, 0px);
-  padding-bottom: env(safe-area-inset-bottom, 0px);
+  --soft:   #EEF3F5;  /* açık dolgu rengi */
+  --line:   #DCE6EA;  /* çizgiler */
+  --shadow: 0 1px 2px rgba(20, 45, 52, .05), 0 20px 50px -24px rgba(20, 45, 52, .22);
+  --radius: 24px;
 }
 
-/* Koyu mod: telefon koyu moddaysa bu renkler kullanılır */
+/* Koyu mod: cihaz koyu moddaysa bu renkler kullanılır */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #141F23;  --card: #1B2A2F;  --ink: #E6EEF0;  --muted: #9DB2B7;
-    --accent: #8FB0D0;  --soft: #25383E;  --line: #2E444B;
+    --bg: #111B1F;  --card: #18262B;  --ink: #E6EEF0;  --muted: #9DB2B7;
+    --accent: #8FB0D0;  --soft: #213238;  --line: #2B3F45;
+    --shadow: 0 20px 50px -24px rgba(0, 0, 0, .6);
   }
 }
 :root[data-theme="dark"] {
-  --bg: #141F23;  --card: #1B2A2F;  --ink: #E6EEF0;  --muted: #9DB2B7;
-  --accent: #8FB0D0;  --soft: #25383E;  --line: #2E444B;
+  --bg: #111B1F;  --card: #18262B;  --ink: #E6EEF0;  --muted: #9DB2B7;
+  --accent: #8FB0D0;  --soft: #213238;  --line: #2B3F45;
+  --shadow: 0 20px 50px -24px rgba(0, 0, 0, .6);
 }
 
 
 /* ---------- 2. GENEL ---------- */
-html {
-  scroll-padding-top: env(safe-area-inset-top, 0px);
+*, *::before, *::after {
+  box-sizing: border-box;
 }
 
-* {
-  box-sizing: border-box;
+html {
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
-  padding: 20px 14px;
+  min-height: 100vh;
+  padding: max(16px, env(safe-area-inset-top)) 12px max(16px, env(safe-area-inset-bottom));
   background: var(--bg);
   color: var(--ink);
   font: 400 1rem/1.65 "Nunito Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* Ana kart */
-main {
-  max-width: 640px;
-  margin: 0 auto;
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 28px;
-  overflow: hidden;
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 3px;
+}
+
+h1, h2, h3, p {
+  margin: 0;
 }
 
 h1, h2 {
-  margin: 0;
   font-family: Fraunces, Georgia, serif;
   font-weight: 500;
+  letter-spacing: -.01em;
+}
+
+h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.45;
 }
 
 
-/* ---------- 3. ÜST KISIM ---------- */
+/* ---------- 3. SAYFA DÜZENİ ---------- */
+
+/* Ana kart */
+.page {
+  max-width: 1140px;
+  margin: 0 auto;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
 
 /* Kapak görseli: değiştirmek için images/banner.jpg dosyasını değiştirin */
 .banner {
-  height: 170px;
-  background: url("../images/banner.jpg") center / cover;
+  height: 150px;
+  background: var(--soft) url("../images/banner.jpg") center / cover;
 }
 
-.head {
-  padding: 0 30px;
+
+/* ---------- 4. PROFİL (sol sütun) ---------- */
+.profile {
+  padding: 0 24px 28px;
   text-align: center;
 }
 
 /* Profil fotoğrafı: images/photo.jpg */
 .photo {
-  display: block;
-  width: 124px;
-  height: 124px;
-  margin: -62px auto 14px;
+  width: 128px;
+  height: 128px;
+  margin: -64px auto 18px;
   border: 5px solid var(--card);
   border-radius: 50%;
   object-fit: cover;
   background: var(--soft);
+  box-shadow: 0 8px 24px -10px rgba(20, 45, 52, .35);
 }
 
 /* Fotoğraf açılış animasyonu (hareketi azaltan kullanıcılarda çalışmaz) */
 @media (prefers-reduced-motion: no-preference) {
-  .photo { animation: appear 1.2s cubic-bezier(.2, .7, .2, 1) both; }
+  .photo { animation: appear 1s cubic-bezier(.2, .7, .2, 1) both; }
   @keyframes appear {
-    from { transform: scale(.8); opacity: 0; }
+    from { transform: scale(.85); opacity: 0; }
   }
 }
 
+.eyebrow {
+  margin-bottom: 6px;
+  color: var(--accent);
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
 h1 {
-  font-size: 2.1rem;
+  font-size: clamp(1.9rem, 1.6rem + 1vw, 2.3rem);
   line-height: 1.15;
 }
 
 .role {
-  margin: 8px 0 0;
+  margin-top: 10px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.org {
+  margin-top: 4px;
   color: var(--muted);
 }
 
-.role b {
-  color: var(--ink);
-  font-weight: 600;
+.loc {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: .92rem;
 }
 
-/* Düğmeler: Ara, LinkedIn, Yol tarifi */
-.btns {
-  display: flex;
-  flex-direction: column;   /* düğmeler alt alta */
+.loc svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Düğmeler: Telefon (ana düğme), WhatsApp, LinkedIn, Instagram, Yol Tarifi */
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 10px;
-  max-width: 340px;
-  margin: 24px auto 8px;
+  max-width: 380px;
+  margin: 24px auto 0;
 }
 
 .btn {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  padding: 12px 20px;
+  gap: 8px;
+  min-height: 46px;
+  padding: 10px 14px;
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: 12px;
   color: var(--ink);
   text-decoration: none;
-  font: 600 .92rem "Nunito Sans", system-ui, sans-serif;
-  transition: background .2s;
+  font: 600 .9rem "Nunito Sans", system-ui, sans-serif;
+  transition: background .2s, border-color .2s, transform .2s;
 }
 
 .btn svg {               /* düğme simgeleri */
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
   flex: none;
 }
 
 .btn:hover {
   background: var(--soft);
+  border-color: var(--accent);
 }
 
-.btn:focus-visible {
+.btn:focus-visible,
+a:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
-.btn.main {              /* koyu renkli ana düğme */
+.btn.primary {           /* koyu renkli ana düğme, tam genişlik */
+  grid-column: 1 / -1;
   background: var(--ink);
-  color: var(--card);
   border-color: var(--ink);
+  color: var(--card);
+}
+
+.btn.primary:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+/* Son düğme tek kalırsa tam genişlik olsun */
+.actions .btn:last-child:nth-child(even) {
+  grid-column: 1 / -1;
+}
+
+/* İletişim bilgileri */
+.contact {
+  max-width: 380px;
+  margin: 28px auto 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  text-align: left;
+}
+
+.contact h2 {
+  margin-bottom: 10px;
+  font-size: 1.15rem;
+}
+
+address {
+  color: var(--muted);
+  font-size: .93rem;
+  font-style: normal;
+  line-height: 1.6;
+}
+
+address strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.contact p {
+  margin-top: 8px;
+  font-weight: 600;
+}
+
+.contact a {
+  text-decoration: none;
+}
+
+.contact a:hover {
+  text-decoration: underline;
 }
 
 
-/* ---------- 4. BÖLÜMLER ---------- */
+/* ---------- 5. BÖLÜMLER ---------- */
 section {
-  margin-top: 22px;
-  padding: 30px;
+  padding: 28px 24px;
   border-top: 1px solid var(--line);
 }
 
-h2 {
-  margin-bottom: 14px;
+section h2 {
+  margin-bottom: 16px;
   font-size: 1.45rem;
 }
 
 /* "Hakkında" metni */
 .about {
   font-family: Fraunces, Georgia, serif;
-  font-size: 1.1rem;
+  font-size: 1.12rem;
   line-height: 1.7;
 }
 
+.about + p {
+  margin-top: 12px;
+  color: var(--muted);
+}
 
-/* ---------- 5. KARİYER (zaman çizgisi) ---------- */
+/* Öne çıkan bilgiler */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.facts li {
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: var(--soft);
+}
+
+.facts strong {
+  display: block;
+  font-family: Fraunces, Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.facts span {
+  color: var(--muted);
+  font-size: .88rem;
+}
+
+
+/* ---------- 6. DENEYİM VE EĞİTİM ---------- */
+
+/* Başlık solda, tarih sağda */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 16px;
+}
+
+.date {
+  color: var(--muted);
+  font-size: .85rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.m {                     /* kurum / bölüm satırı */
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: .93rem;
+}
+
+/* Zaman çizgisi */
 .tl {
   margin: 0;
-  padding: 0 0 0 22px;
+  padding: 0 0 0 24px;
   list-style: none;
-  border-left: 2px solid var(--soft);
+  border-left: 2px solid var(--line);
 }
 
 .tl li {
   position: relative;
-  padding-bottom: 22px;
+  padding-bottom: 24px;
 }
 
 .tl li:last-child {
@@ -201,29 +361,64 @@ h2 {
 .tl li::before {
   content: "";
   position: absolute;
-  left: -29px;
-  top: 8px;
-  width: 12px;
-  height: 12px;
+  left: -32px;
+  top: 6px;
+  width: 14px;
+  height: 14px;
   border: 3px solid var(--card);
   border-radius: 50%;
   background: var(--accent);
+  box-shadow: 0 0 0 1px var(--line);
 }
 
-.tl h3,
-.ed h3 {
+.badge {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: var(--soft);
+  color: var(--accent);
+  font-size: .82rem;
+  font-weight: 700;
+}
+
+/* Eğitim listesi */
+.sub {                   /* "Devam Eden", "Tamamlanan" */
+  margin: 0 0 10px;
+  color: var(--accent);
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.list + .sub {
+  margin-top: 26px;
+}
+
+.list {
+  display: grid;
+  gap: 0;
   margin: 0;
-  font-size: 1.02rem;
-  font-weight: 600;
+  padding: 0;
+  list-style: none;
 }
 
-.m {                     /* tarih / kurum satırı */
-  color: var(--muted);
-  font-size: .9rem;
+.list li {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.list li:first-child {
+  padding-top: 0;
+}
+
+.list li:last-child {
+  border-bottom: 0;
 }
 
 
-/* ---------- 6. UZMANLIK, EĞİTİM, DİĞER ---------- */
+/* ---------- 7. DİĞER ---------- */
 
 /* Uzmanlık alanları (etiketler) */
 .chips {
@@ -236,44 +431,97 @@ h2 {
 }
 
 .chips li {
-  padding: 5px 14px;
+  padding: 6px 14px;
+  border: 1px solid var(--line);
   border-radius: 999px;
   background: var(--soft);
   font-size: .9rem;
 }
 
-/* Eğitim listesi */
-.ed {
+/* Sertifikalar ve topluluk */
+.cards {
   display: grid;
-  gap: 14px;
-}
-
-.sub {                   /* "Şu anda okuyor" gibi alt başlıklar */
-  margin: 0 0 10px;
-  color: var(--accent);
-  font-size: .95rem;
-  font-weight: 600;
-}
-
-/* Eğitimler ve topluluk */
-.hl {
-  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 12px;
 }
 
-.hl p {
-  margin: 0;
+.card {
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: 14px;
 }
 
-address {
+.card h3 {
+  margin-bottom: 6px;
+}
+
+.card p {
   color: var(--muted);
-  font-style: normal;
+  font-size: .93rem;
 }
 
 footer {
-  padding: 20px 30px 26px;
+  padding: 20px 24px;
   border-top: 1px solid var(--line);
   color: var(--muted);
-  font-size: .85rem;
+  font-size: .82rem;
   text-align: center;
+}
+
+
+/* ---------- 8. GENİŞ EKRAN (dizüstü ve masaüstü) ---------- */
+@media (min-width: 960px) {
+  body {
+    padding: 40px 32px;
+  }
+
+  .banner {
+    height: 200px;
+  }
+
+  /* İki sütun: solda profil, sağda içerik */
+  .layout {
+    display: grid;
+    grid-template-columns: 360px minmax(0, 1fr);
+  }
+
+  .profile {
+    padding: 0 32px 40px;
+    border-right: 1px solid var(--line);
+  }
+
+  .photo {
+    width: 148px;
+    height: 148px;
+    margin-top: -74px;
+  }
+
+  /* İsim ve düğmeler kaydırırken ekranda kalır */
+  .profile-body {
+    position: sticky;
+    top: 32px;
+  }
+
+  section {
+    padding: 36px 48px;
+  }
+
+  section:first-child {
+    border-top: 0;
+  }
+
+  footer {
+    padding: 22px 48px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .page {
+    max-width: 1200px;
+  }
+
+  .layout {
+    grid-template-columns: 380px minmax(0, 1fr);
+  }
 }
